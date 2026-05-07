@@ -1,0 +1,49 @@
+[project]
+name = "nanoagents"
+version = "0.1.0"
+description = "A nano, minimalistic, and lightweight library for building ReACT-based AI agents that use tools to solve tasks."
+authors = [{ name = "Siddhant Pandey", email = "siddhantp73@gmail.com" }]
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/codebasics-community/nanoagents"
+Repository = "https://github.com/codebasics-community/nanoagents"
+Issues = "https://github.com/codebasics-community/nanoagents/issues"
+Changelog = "https://github.com/codebasics-community/nanoagents/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+]
+demos = [
+    "groq>=0.9.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["nanoagents"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = ["docs/demos"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["nanoagents"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.pyright]
+exclude = ["docs/demos"]
