@@ -25,6 +25,8 @@ This document covers everything you need to submit a high-quality contribution.
 - Keep changes **focused**. One logical change per PR.
 - **No new mandatory dependencies.** The library must install with zero transitive deps.
 - All public behaviour must be covered by tests before a PR can merge.
+- **Never push directly to `main` or `dev`.** Branch protection is enforced server-side — pushes will be rejected.
+  PRs are the only path to either branch.
 
 ---
 
@@ -188,9 +190,10 @@ test(tool): add unit tests for retry logic
 1. **Open an issue first** for non-trivial changes. Discuss the approach before building it.
 2. Target the `dev` branch, not `main`.
 3. Fill in the PR template completely — describe _what_ changed and _why_.
-4. Ensure CI passes: linting, formatting, and tests all green.
-5. Request a review from a maintainer. Expect feedback within a few business days.
-6. Squash-merge is preferred to keep `dev` history clean.
+4. **CI must pass** — `Lint & Test` runs automatically on every PR; a failing check blocks merge.
+5. **CODEOWNERS review required** — `@tnahddisttud` must approve before merge.
+6. Stale approvals are dismissed automatically when new commits are pushed — re-request review after fixing feedback.
+7. Squash-merge is preferred to keep `dev` history clean.
 
 ### PR checklist (include in your PR description)
 

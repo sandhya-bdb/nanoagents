@@ -1,0 +1,18 @@
+# CODEOWNERS
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+#
+# Every PR must be approved by at least one CODEOWNER before it can be merged.
+# Patterns follow .gitignore rules — more specific rules override broader ones.
+
+# Default: all files require maintainer review
+*                   @tnahddisttud
+
+# Core library — always requires maintainer sign-off
+nanoagents/         @tnahddisttud
+
+# Tests
+tests/              @tnahddisttud
+
+# CI / build config — maintainers only
+.github/            @tnahddisttud
+pyproject.toml      @tnahddisttud
