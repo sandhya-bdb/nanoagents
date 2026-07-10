@@ -1,7 +1,10 @@
 import inspect
 import json
+import logging
 import re
 from collections.abc import Callable
+
+logger = logging.getLogger(__name__)
 
 
 def _parse_schema(func):
@@ -157,7 +160,7 @@ Please provide a valid JSON response as specified in the original prompt:
                 if resp_dict.get("thought") and (
                     resp_dict.get("action") or resp_dict.get("final_answer")
                 ):
-                    print(f"\n{15 * '='} LLM Response After Retrying {15 * '='}\n{response}\n\n")
+                    logger.debug(f"\n{15 * '='} LLM Response After Retrying {15 * '='}\n{response}\n\n")
                     return resp_dict
                 prev_response = response
         raise Exception("Max retries reached")
@@ -166,10 +169,10 @@ Please provide a valid JSON response as specified in the original prompt:
         history: list[Step] = []
         for i in range(self.max_steps):
             prompt = PromptFormatter.format(task, self.registry, history)
-            print(f"\nIteration: {i + 1}\n{15 * '='} PROMPT {15 * '='}\n{prompt}\n")
+            logger.debug(f"\nIteration: {i + 1}\n{15 * '='} PROMPT {15 * '='}\n{prompt}\n")
 
             response = re.sub(r"<think>.*?</think>", "", self.llm(prompt), flags=re.DOTALL)
-            print(f"\n{15 * '='} LLM Response {15 * '='}\n{response}\n\n")
+            logger.debug(f"\n{15 * '='} LLM Response {15 * '='}\n{response}\n\n")
             resp_dict = self.parser.parse(response)
 
             if not (
