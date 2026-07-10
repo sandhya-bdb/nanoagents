@@ -172,11 +172,12 @@ Please provide a valid JSON response as specified in the original prompt:
             print(f"\n{15 * '='} LLM Response {15 * '='}\n{response}\n\n")
             resp_dict = self.parser.parse(response)
 
-            if not (
-                thought := resp_dict.get("thought")
-                and (resp_dict.get("action") or resp_dict.get("final_answer"))
-            ):
+            thought = resp_dict.get("thought")
+            has_action = resp_dict.get("action") or resp_dict.get("final_answer")
+
+            if not (thought and has_action):
                 resp_dict = self._retry_llm(prompt, response)
+                thought = resp_dict.get("thought")
 
             step = Step(thought, i + 1)
             history.append(step)
