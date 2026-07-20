@@ -160,7 +160,9 @@ Please provide a valid JSON response as specified in the original prompt:
                 if resp_dict.get("thought") and (
                     resp_dict.get("action") or resp_dict.get("final_answer")
                 ):
-                    logger.debug(f"\n{15 * '='} LLM Response After Retrying {15 * '='}\n{response}\n\n")
+                    logger.debug(
+                        f"\n{15 * '='} LLM Response After Retrying {15 * '='}\n{response}\n\n"
+                    )
                     return resp_dict
                 prev_response = response
         raise Exception("Max retries reached")
